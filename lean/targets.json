@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083946-CE48-QuantumCernyThueMorsePrefix01101001",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $d\\ge 1$, an instance consists of two quantum channels $A_0,A_1$ (completely positive trace-preserving linear maps on complex $d\\times d$ matrices) and a starting density matrix $\\rho_0$. For a binary word $u=u_1\\cdots u_k$, set $A_u=A_{u_k}\\circ\\cdots\\circ A_{u_1}$ and $A_{\\varepsilon}=\\mathrm{id}$ for the empty word. Let $R=\\{A_u(\\rho_0):u\\in\\{0,1\\}^*\\}$. A word $v$ synchronizes the instance if there is a density matrix $\\rho_1$ such that $A_v(\\rho)=\\rho_1$ for every $\\rho\\in R$.\n\nFor a nonempty binary word $w$, let $\\mathrm{qc}(w)$ be the least $d\\ge 1$ for which some instance of dimension $d$ has $w$ as its unique shortest synchronizing word. Thus $w$ synchronizes, and every other word of length at most $|w|$ fails to synchronize. Is $\\mathrm{qc}(01101001)=2$ for the eight-letter Thue–Morse prefix $01101001$?",
+          "title": "Lee–Lee–Kjos-Hanssen conjecture on the quantum Černý complexity of the Thue–Morse prefix 01101001",
+          "value": "The conjecture tests whether a qubit can realize this eight-letter prefix as the unique shortest synchronizing word. Theorem 2.4 bounds its complexity between $2$ and $3$, so the answer determines its exact complexity."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 1$，一个实例由两个作用在复 $d\\times d$ 矩阵上的量子信道 $A_0,A_1$（完全正且保持迹的线性映射）和一个初始密度矩阵 $\\rho_0$ 组成。对二进制词 $u=u_1\\cdots u_k$，定义 $A_u=A_{u_k}\\circ\\cdots\\circ A_{u_1}$，空词对应 $A_{\\varepsilon}=\\mathrm{id}$。令 $R=\\{A_u(\\rho_0):u\\in\\{0,1\\}^*\\}$。若存在密度矩阵 $\\rho_1$，使得对每个 $\\rho\\in R$ 都有 $A_v(\\rho)=\\rho_1$，则称词 $v$ 使该实例同步。\n\n对非空二进制词 $w$，令 $\\mathrm{qc}(w)$ 为使某个 $d$ 维实例以 $w$ 为唯一最短同步词的最小整数 $d\\ge 1$。也就是说，$w$ 使该实例同步，其他长度不超过 $|w|$ 的词均不能使它同步。对长度为 8 的图厄–莫尔斯前缀 $01101001$，是否有 $\\mathrm{qc}(01101001)=2$？",
+          "title": "Lee、Lee 与 Kjos-Hanssen 关于图厄–莫尔斯前缀 01101001 的量子 Černý 复杂度猜想",
+          "value": "该猜想检验一个量子比特能否实现以这个八字母前缀为唯一最短同步词的实例。定理 2.4 给出下界 $2$ 和上界 $3$，因此该猜想的答案决定了该词的确切复杂度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pui Hang Lee",
+          "Pui Yee Lee",
+          "Bjørn Kjos-Hanssen"
+        ],
+        "locator": "arXiv:2609.40154v1, §6, Open problem 1 (Thue–Morse prefix), opening sentence, p. 8. The underlying definition is Definition 1.1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Pui Hang Lee, Pui Yee Lee and Bjørn Kjos-Hanssen posed the equality in Open problem 1. Theorem 2.4 of their paper supplies the upper bound 3, and the discussion after Definition 1.1 supplies the lower bound 2. The pinned TrureTuring declaration QuantumCernyThueMorseRefutation.result gives a complete Lean refutation of the equality.",
+        "revision": "f4f4eba532f328f2cfe87aef50a42ed9e4d76f96",
+        "sha256": "312d12a0ae382cfe9a22365f401fa655e6a6543f7f602a07c58a2d3eef7af599"
+      },
+      "state": "preparing",
+      "target_digest": "dcd0da01d81022d3cdbef5a91fac82ece56b254118f091107ad72573078e0b2a"
+    }
+  }
 }
