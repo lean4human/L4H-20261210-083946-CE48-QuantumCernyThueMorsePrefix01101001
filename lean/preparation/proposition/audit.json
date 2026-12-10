@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is permitted as a candidate by the definition. Its unique density state makes the empty word synchronize and rules out a nonempty unique shortest word.",
+      "clause": "channels",
+      "conclusion": "Each witness for HasInstance supplies exactly the two letter channels and the common starting density matrix of the manuscript instance.",
+      "definitions": "CStarMatrix indexed twice by Fin d gives complex square matrices of size d. The completely positive linear map and the trace equation are the CPTP data.",
+      "dependencies": "Mathlib supplies CompletelyPositiveMap and the matrix trace. The frozen structure carries trace preservation as data and mapState uses both channel properties.",
+      "hypotheses": "Definition 1.1 requires a positive integer dimension. The set inside qc enforces 1 ≤ d, and HasInstance uses a trace-one positive initial state in that dimension.",
+      "nonvacuity": "The identity channel is CPTP in each positive dimension and a normalized identity gives a starting state. Theorem 2.4 supplies a witness to the additional shortest-word condition.",
+      "quantifiers": "HasInstance chooses a single pair indexed by Fin 2 and one initial state for each candidate dimension. Trace preservation ranges over every matrix in the domain.",
+      "scope_and_credit": "These are the instance data in Definition 1.1, page 1, of the paper by Pui Hang Lee, Pui Yee Lee and Bjørn Kjos-Hanssen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient density matrices are allowed, including pure states. Mixed states such as normalized identities in dimension at least two are also admitted.",
+      "clause": "density-matrices",
+      "conclusion": "The state type implements precisely the trace-one positive matrices used by the letter channels and the synchronization predicate.",
+      "definitions": "Under the scoped matrix order, 0 ≤ ρ is positive semidefiniteness. The other component requires the complex trace to equal one.",
+      "dependencies": "The matrix order and trace come from Mathlib. mapState uses positivity and trace preservation to produce another element of the same subtype.",
+      "hypotheses": "The underlying matrices are complex and square of the chosen dimension. There is no rank or purity condition in the subtype.",
+      "nonvacuity": "In each positive dimension, a rank-one orthogonal projection has trace one and witnesses the density-state subtype.",
+      "quantifiers": "The same DensityState subtype restricts the chosen start state, every state in the reachable set, and the existential synchronization target.",
+      "scope_and_credit": "This is the state space of Definition 1.1 on pages 1–2. The additional pure-target condition belongs to the separately defined quantity qcpure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list acts by the identity and contributes the initial state to the reachable set. A one-letter list acts by its specified channel.",
+      "clause": "word-action-and-reachability",
+      "conclusion": "The word action agrees with the displayed composition and the Lean reachable set is exactly the orbit described by the manuscript.",
+      "definitions": "Applying the head letter before recursing on the tail gives composition with the first letter on the right. Set.range forms the images of the fixed initial state.",
+      "dependencies": "applyWord invokes mapState for each letter and reachable uses Set.range of that function at the chosen start state.",
+      "hypotheses": "The two channels and the starting density matrix belong to a single instance and share one dimension. Each letter preserves the density-state subtype.",
+      "nonvacuity": "The empty word is always a witness that the starting state is reachable, so restriction to the reachable set cannot be vacuous.",
+      "quantifiers": "The range is indexed by all finite lists of Fin 2. It includes every length, every binary word at that length, and the empty list.",
+      "scope_and_credit": "Definition 1.1, page 1, specifies the composition order, the identity action of the empty word, and the orbit of the initial state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word synchronizes exactly when the reachable set is a singleton, since application of the empty word fixes every state.",
+      "clause": "synchronization",
+      "conclusion": "Every reachable input has output equal to the same density matrix under the word channel. This is the constancy criterion in Definition 1.1.",
+      "definitions": "The word action must be constant on the orbit of the starting state. The single output lies in the trace-one positive matrix subtype.",
+      "dependencies": "Synchronizing uses the same applyWord and reachable as the preceding clauses, and the same density-state subtype for the target.",
+      "hypotheses": "Each input tested by the predicate belongs to reachable A ρ₀. The target density matrix may be pure or mixed as stated in the frozen assumptions.",
+      "nonvacuity": "The starting state lies in the reachable set via the empty word, so any synchronization target must equal the actual output at the starting state.",
+      "quantifiers": "For the fixed instance and word, one existential target density matrix precedes the universal quantifier over reachable density matrices.",
+      "scope_and_credit": "Definition 1.1 treats an unrestricted density target for qc. Theorems about pure-target synchronization concern the separately named variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is among the competitors for the eight-letter word. A distinct length-eight word also remains a competitor.",
+      "clause": "unique-shortest-word",
+      "conclusion": "The instance synchronizes at w, every strictly shorter word fails, and every distinct word of equal length fails as well.",
+      "definitions": "The positive synchronization conjunct and the exclusion of every shorter or distinct equal-length synchronizer express unique shortest synchronization.",
+      "dependencies": "HasInstance applies the same Synchronizing definition to w and to each competitor, so target-state semantics and reachability agree throughout.",
+      "hypotheses": "The length test is inclusive and u ≠ w excludes the word whose synchronization is already required. Both tests use the same binary-list representation.",
+      "nonvacuity": "The existential instance must satisfy synchronization of w as well as all failure conditions. Theorem 2.4 proves that such instances exist in a suitable dimension.",
+      "quantifiers": "After one pair of channels and one start state are chosen, all words u of length at most the length of w with u different from w are tested in that same instance.",
+      "scope_and_credit": "The unique-shortest requirement is in Definition 1.1, page 2. The frozen assumptions explicitly include the empty word in the minimality test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound excludes dimension zero by definition. Dimension one has a singleton state space. The target uses a nonempty word throughout.",
+      "clause": "least-dimension",
+      "conclusion": "At the specified prefix, the infimum is the least dimension that realizes the prefix as the unique shortest synchronizing word.",
+      "definitions": "On a nonempty subset of the natural numbers, sInf is the least member. HasInstance supplies exactly the predicate used to form that subset.",
+      "dependencies": "The dimension set is formed from HasInstance and natural-number order. The paper establishes existence independently of the requested equality.",
+      "hypotheses": "Candidate dimensions satisfy 1 ≤ d. Definition 1.1 discusses nonempty words, and the only word in wishpool_target_prop has length eight.",
+      "nonvacuity": "Theorem 2.4 proves existence of a realizing instance for every nonempty word. It gives dimension at most three for this prefix, so the natural infimum represents a minimum.",
+      "quantifiers": "For each nonempty word in the paper, positive natural dimensions are candidates and each included dimension must admit some instance with the stated property.",
+      "scope_and_credit": "Definition 1.1 supplies the objective and Theorem 2.4 supplies the general existence and upper bound. These results are due to the paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper supplies lower bound two and upper bound three for the word. Dimension three is a possible outcome of the least-dimension question.",
+      "clause": "thue-morse-prefix-equality",
+      "conclusion": "The positive target is the equality to two posed in the opening sentence of Open problem 1. A disproof has the type ¬ wishpool_target_prop.",
+      "definitions": "The literals in the Lean list spell 0, 1, 1, 0, 1, 0, 0, 1 in reading order and qc is the unrestricted quantum Černý complexity.",
+      "dependencies": "The target uses the local qc definition and the fixed list alone. The later TrureTuring result supplies a separate refutation of the same equality.",
+      "hypotheses": "The definite word is nonempty and binary. All channel, start-state and minimality requirements are inherited through qc and HasInstance.",
+      "nonvacuity": "The upper bound in Theorem 2.4 follows from an instance construction for the exact nonempty word. The least-dimension question therefore has a finite objective.",
+      "quantifiers": "The target uses the single specified eight-letter list and asks about its least realizing dimension, with the instance and competitor quantifiers in qc.",
+      "scope_and_credit": "Lee, Lee and Kjos-Hanssen pose this equality in version 1, section 6, page 8. TrureTuring is credited with the later refutation at the pinned declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c1d727d4a457f4a0eceefd92ac710f01e29f413c2fb5d71cf18673410ffaa46f",
+  "repository": "lean4human/L4H-20261210-083946-CE48-QuantumCernyThueMorsePrefix01101001",
+  "reviewer_operation": "site-review-ojf_zbkJie0B1lCm84kLmB7004wYYZbZ8uYdCrU8WFk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README reproduces the instance data, word action including the identity at the empty word, reachability, constancy condition, unique-shortest condition and least positive dimension from Definition 1.1. Open problem 1 opens with the exact eight-letter equality that ends the frozen statement. The manuscript assumptions identify the density-matrix subtype, the empty competitor and the unrestricted synchronization target. Each clause links those duties to a literal fragment of Target.lean. The general upper bound guarantees that its natural infimum is a minimum for this word.",
+  "source_digest": "312d12a0ae382cfe9a22365f401fa655e6a6543f7f602a07c58a2d3eef7af599",
+  "target_id": "proposition"
+}

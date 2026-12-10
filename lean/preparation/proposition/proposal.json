@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $d\\ge 1$, an instance consists of two quantum channels $A_0,A_1$ (completely positive trace-preserving linear maps on complex $d\\times d$ matrices) and a starting density matrix $\\rho_0$.",
+      "id": "channels",
+      "lean_fragment": "structure QuantumCernyTarget.Channel (d : ℕ) where\n  toCompletelyPositiveMap :\n    CompletelyPositiveMap (CStarMatrix (Fin d) (Fin d) ℂ) (CStarMatrix (Fin d) (Fin d) ℂ)\n  trace_preserving : ∀ ρ : CStarMatrix (Fin d) (Fin d) ℂ,\n    Matrix.trace (toCompletelyPositiveMap ρ) = Matrix.trace ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Density matrices are positive semidefinite with trace one.",
+      "id": "density-matrices",
+      "lean_fragment": "{ρ : CStarMatrix (Fin d) (Fin d) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a binary word $u=u_1\\cdots u_k$, set $A_u=A_{u_k}\\circ\\cdots\\circ A_{u_1}$ and $A_{\\varepsilon}=\\mathrm{id}$ for the empty word. Let $R=\\{A_u(\\rho_0):u\\in\\{0,1\\}^*\\}$.",
+      "id": "word-action-and-reachability",
+      "lean_fragment": "  | [], ρ => ρ\n  | a :: u, ρ => QuantumCernyTarget.applyWord A u (QuantumCernyTarget.mapState (A a) ρ)\n\ndef QuantumCernyTarget.reachable {d : ℕ} (A : Fin 2 → QuantumCernyTarget.Channel d)\n    (ρ₀ : QuantumCernyTarget.DensityState d) : Set (QuantumCernyTarget.DensityState d) :=\n  Set.range fun u => QuantumCernyTarget.applyWord A u ρ₀",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word $v$ synchronizes the instance if there is a density matrix $\\rho_1$ such that $A_v(\\rho)=\\rho_1$ for every $\\rho\\in R$.",
+      "id": "synchronization",
+      "lean_fragment": "  ∃ ρ₁ : QuantumCernyTarget.DensityState d, ∀ ρ ∈ QuantumCernyTarget.reachable A ρ₀,\n    QuantumCernyTarget.applyWord A w ρ = ρ₁",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $w$ synchronizes, and every other word of length at most $|w|$ fails to synchronize.",
+      "id": "unique-shortest-word",
+      "lean_fragment": "    QuantumCernyTarget.Synchronizing A ρ₀ w ∧\n    ∀ u : List (Fin 2), u.length ≤ w.length → u ≠ w →\n      ¬ QuantumCernyTarget.Synchronizing A ρ₀ u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty binary word $w$, let $\\mathrm{qc}(w)$ be the least $d\\ge 1$ for which some instance of dimension $d$ has $w$ as its unique shortest synchronizing word.",
+      "id": "least-dimension",
+      "lean_fragment": "noncomputable def QuantumCernyTarget.qc (w : List (Fin 2)) : ℕ :=\n  sInf {d : ℕ | 1 ≤ d ∧ QuantumCernyTarget.HasInstance d w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\mathrm{qc}(01101001)=2$ for the eight-letter Thue–Morse prefix $01101001$?",
+      "id": "thue-morse-prefix-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  QuantumCernyTarget.qc [0, 1, 1, 0, 1, 0, 0, 1] = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f4f4eba532f328f2cfe87aef50a42ed9e4d76f96",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the single equality in the first sentence of Open problem 1 using the paper’s orbit semantics, unique-shortest condition and least-dimension objective.",
+      "credit": "Pui Hang Lee, Pui Yee Lee and Bjørn Kjos-Hanssen posed the equality in arXiv:2609.40154v1 and proved the general bounds in Theorem 2.4. The later refutation is credited to TrureTuring’s QuantumCernyThueMorseRefutation.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The eight-letter Thue–Morse prefix tests whether a qubit can realize a word that changes letters and has short constant runs as the unique shortest synchronizer. The paper bounds this prefix’s complexity between two and three.",
+      "statement": "For each integer $d\\ge 1$, an instance consists of two quantum channels $A_0,A_1$ (completely positive trace-preserving linear maps on complex $d\\times d$ matrices) and a starting density matrix $\\rho_0$. For a binary word $u=u_1\\cdots u_k$, set $A_u=A_{u_k}\\circ\\cdots\\circ A_{u_1}$ and $A_{\\varepsilon}=\\mathrm{id}$ for the empty word. Let $R=\\{A_u(\\rho_0):u\\in\\{0,1\\}^*\\}$. A word $v$ synchronizes the instance if there is a density matrix $\\rho_1$ such that $A_v(\\rho)=\\rho_1$ for every $\\rho\\in R$.\n\nFor a nonempty binary word $w$, let $\\mathrm{qc}(w)$ be the least $d\\ge 1$ for which some instance of dimension $d$ has $w$ as its unique shortest synchronizing word. Thus $w$ synchronizes, and every other word of length at most $|w|$ fails to synchronize. Is $\\mathrm{qc}(01101001)=2$ for the eight-letter Thue–Morse prefix $01101001$?",
+      "title": "Lee–Lee–Kjos-Hanssen conjecture on the quantum Černý complexity of the Thue–Morse prefix 01101001"
+    },
+    "zh": {
+      "contribution": "冻结命题用论文的可达集、唯一最短条件和最小维数，形式化第 6 节开放问题 1 首句提出的确切等式。",
+      "credit": "Pui Hang Lee、Pui Yee Lee 和 Bjørn Kjos-Hanssen 在首版提出该等式，并给出定理 2.4 的一般界。后续否证归于 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 QuantumCernyThueMorseRefutation.result。",
+      "motivation": "这个八字母的图厄–莫尔斯前缀检验量子比特能否实现指定词为唯一最短同步词。论文给出复杂度下界二与上界三，因此该等式的答案决定其确切取值。",
+      "statement": "对每个整数 $d\\ge 1$，一个实例由两个作用在复 $d\\times d$ 矩阵上的量子信道 $A_0,A_1$（完全正且保持迹的线性映射）和一个初始密度矩阵 $\\rho_0$ 组成。对二进制词 $u=u_1\\cdots u_k$，定义 $A_u=A_{u_k}\\circ\\cdots\\circ A_{u_1}$，空词对应 $A_{\\varepsilon}=\\mathrm{id}$。令 $R=\\{A_u(\\rho_0):u\\in\\{0,1\\}^*\\}$。若存在密度矩阵 $\\rho_1$，使得对每个 $\\rho\\in R$ 都有 $A_v(\\rho)=\\rho_1$，则称词 $v$ 使该实例同步。\n\n对非空二进制词 $w$，令 $\\mathrm{qc}(w)$ 为使某个 $d$ 维实例以 $w$ 为唯一最短同步词的最小整数 $d\\ge 1$。也就是说，$w$ 使该实例同步，其他长度不超过 $|w|$ 的词均不能使它同步。对长度为 8 的图厄–莫尔斯前缀 $01101001$，是否有 $\\mathrm{qc}(01101001)=2$？",
+      "title": "Lee、Lee 与 Kjos-Hanssen 关于图厄–莫尔斯前缀 01101001 的量子 Černý 复杂度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083946-CE48-QuantumCernyThueMorsePrefix01101001",
+  "review_scope": {
+    "boundary_cases": "The empty word is the identity and simultaneously participates in the reachable orbit and the competitor test. Distinct words of equal length are tested. A dimension-one instance synchronizes at the empty word.",
+    "correspondence": {
+      "conclusion": "The least dimension admitting the eight-letter word 01101001 as the unique shortest synchronizer equals two.",
+      "correspondence": "The frozen declarations construct the two-channel action, the reachable set, synchronization, the unique-shortest predicate, and the natural infimum over realizing positive dimensions. The final equality uses the exact list and numeral.",
+      "definitions": "An instance chooses two complex CPTP matrix maps and a density-state start. A word acts from left to right and synchronizes when its map is constant on the orbit of that start.",
+      "hypotheses": "The dimension is a positive integer. States are positive semidefinite of trace one. The fixed word is a nonempty binary word and the synchronization target may be pure or mixed.",
+      "reviewer": "site-review-ojf_zbkJie0B1lCm84kLmB7004wYYZbZ8uYdCrU8WFk",
+      "scope": "The review covers only the conjecture in the opening sentence of Open problem 1. Its later classification and run-length questions, the pure-target variant and approximate synchronization concern their own statements.",
+      "source_statement": "The opening sentence of Open problem 1 on page 8 of arXiv:2609.40154v1 conjectures that the quantum Černý complexity of 01101001 equals two. Definition 1.1 spans pages 1–2."
+    },
+    "dependencies": "The frozen Lean source imports Mathlib for ordered complex matrices, completely positive maps, trace, sets, and the natural infimum. The pinned refutation is a proof citation outside the target dependencies.",
+    "domains": "Dimensions lie in ℕ with 1 ≤ d. The channels have complex d-by-d matrix domain and codomain. Letters are indexed by Fin 2 and words are finite lists of those letters.",
+    "nonvacuity": "The initial state is reached by the empty word. Definition 1.1 and Theorem 2.4 justify the dimensional bounds, and Theorem 2.4 gives a realizing instance in dimension at most three for the prefix.",
+    "preparer": "site-publication-f4f4eba532f328f2cfe87aef50a42ed9e4d76f96",
+    "reviewer": "site-review-ojf_zbkJie0B1lCm84kLmB7004wYYZbZ8uYdCrU8WFk",
+    "source_sha256": "312d12a0ae382cfe9a22365f401fa655e6a6543f7f602a07c58a2d3eef7af599",
+    "target_digest": "dcd0da01d81022d3cdbef5a91fac82ece56b254118f091107ad72573078e0b2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pui Hang Lee",
+      "Pui Yee Lee",
+      "Bjørn Kjos-Hanssen"
+    ],
+    "locator": "arXiv:2609.40154v1, §6, Open problem 1 (Thue–Morse prefix), opening sentence, p. 8. The underlying definition is Definition 1.1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Pui Hang Lee, Pui Yee Lee and Bjørn Kjos-Hanssen posed the equality in Open problem 1. Theorem 2.4 of their paper supplies the upper bound 3, and the discussion after Definition 1.1 supplies the lower bound 2. The pinned TrureTuring declaration QuantumCernyThueMorseRefutation.result gives a complete Lean refutation of the equality.",
+    "revision": "f4f4eba532f328f2cfe87aef50a42ed9e4d76f96",
+    "sha256": "312d12a0ae382cfe9a22365f401fa655e6a6543f7f602a07c58a2d3eef7af599"
+  },
+  "source_digest": "312d12a0ae382cfe9a22365f401fa655e6a6543f7f602a07c58a2d3eef7af599",
+  "sources": {
+    "README.md": {
+      "sha256": "312d12a0ae382cfe9a22365f401fa655e6a6543f7f602a07c58a2d3eef7af599"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped CStarAlgebra ComplexOrder MatrixOrder\n\nabbrev QuantumCernyTarget.DensityState (d : ℕ) :=\n  {ρ : CStarMatrix (Fin d) (Fin d) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\nstructure QuantumCernyTarget.Channel (d : ℕ) where\n  toCompletelyPositiveMap :\n    CompletelyPositiveMap (CStarMatrix (Fin d) (Fin d) ℂ) (CStarMatrix (Fin d) (Fin d) ℂ)\n  trace_preserving : ∀ ρ : CStarMatrix (Fin d) (Fin d) ℂ,\n    Matrix.trace (toCompletelyPositiveMap ρ) = Matrix.trace ρ\n\nnoncomputable def QuantumCernyTarget.mapState {d : ℕ} (channel : QuantumCernyTarget.Channel d)\n    (ρ : QuantumCernyTarget.DensityState d) : QuantumCernyTarget.DensityState d :=\n  ⟨channel.toCompletelyPositiveMap ρ.1, map_nonneg channel.toCompletelyPositiveMap ρ.2.1,\n    (channel.trace_preserving ρ.1).trans ρ.2.2⟩\n\n/-- Apply the letters of a word from left to right. -/\nnoncomputable def QuantumCernyTarget.applyWord {d : ℕ} (A : Fin 2 → QuantumCernyTarget.Channel d) :\n    List (Fin 2) → QuantumCernyTarget.DensityState d → QuantumCernyTarget.DensityState d\n  | [], ρ => ρ\n  | a :: u, ρ => QuantumCernyTarget.applyWord A u (QuantumCernyTarget.mapState (A a) ρ)\n\ndef QuantumCernyTarget.reachable {d : ℕ} (A : Fin 2 → QuantumCernyTarget.Channel d)\n    (ρ₀ : QuantumCernyTarget.DensityState d) : Set (QuantumCernyTarget.DensityState d) :=\n  Set.range fun u => QuantumCernyTarget.applyWord A u ρ₀\n\ndef QuantumCernyTarget.Synchronizing {d : ℕ} (A : Fin 2 → QuantumCernyTarget.Channel d)\n    (ρ₀ : QuantumCernyTarget.DensityState d) (w : List (Fin 2)) : Prop :=\n  ∃ ρ₁ : QuantumCernyTarget.DensityState d, ∀ ρ ∈ QuantumCernyTarget.reachable A ρ₀,\n    QuantumCernyTarget.applyWord A w ρ = ρ₁\n\ndef QuantumCernyTarget.HasInstance (d : ℕ) (w : List (Fin 2)) : Prop :=\n  ∃ (A : Fin 2 → QuantumCernyTarget.Channel d) (ρ₀ : QuantumCernyTarget.DensityState d),\n    QuantumCernyTarget.Synchronizing A ρ₀ w ∧\n    ∀ u : List (Fin 2), u.length ≤ w.length → u ≠ w →\n      ¬ QuantumCernyTarget.Synchronizing A ρ₀ u\n\nnoncomputable def QuantumCernyTarget.qc (w : List (Fin 2)) : ℕ :=\n  sInf {d : ℕ | 1 ≤ d ∧ QuantumCernyTarget.HasInstance d w}\n\n/-- The conjecture in Open problem 1 of arXiv:2609.40154v1. -/\ndef wishpool_target_prop : Prop :=\n  QuantumCernyTarget.qc [0, 1, 1, 0, 1, 0, 0, 1] = 2\n",
+    "state": "preparing",
+    "target_digest": "dcd0da01d81022d3cdbef5a91fac82ece56b254118f091107ad72573078e0b2a"
+  },
+  "target_id": "proposition"
+}
